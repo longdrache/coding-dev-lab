@@ -656,6 +656,17 @@ The scheduled Trivy run went red after the Prisma v7 bump: `@prisma/config` pins
 |---|---|---|---|---|
 | CVE-2026-121707 — Effect ReDoS in `Schema.TemplateLiteral` | HIGH | `effect` 3.20.0 (via `@prisma/config`) | 3.22.1 | `pnpm.overrides` in `be/pnpm-workspace.yaml` — Prisma 7.10.1 (newest v7) still pins 3.20.0, no upstream path |
 
+### Dependency CVEs fixed (2026-12-02)
+
+Two new advisories landed in the scheduled Trivy scan. Both live in tooling paths, but the fix versions are semver-compatible, so scoped overrides are safe:
+
+| CVE | Severity | Package (via) | Fix | How fixed |
+|---|---|---|---|---|
+| CVE-2026-137199 — cross-spawn command injection on Windows | CRITICAL | `cross-spawn` 7.0.6 (via `execa`, `cross-env`, `eslint`, `@modelcontextprotocol/sdk`, `foreground-child`) | 7.1.0 | `pnpm.overrides` in FE/admin/be `pnpm-workspace.yaml` → 7.1.2 |
+| CVE-2026-140009 — ws memory-exhaustion DoS via automatic pong | HIGH | `ws` 7.5.13 (via react-native/metro, `react-devtools-core`) | 7.5.14 | same overrides, FE only → 7.5.14 |
+
+Separately, `next build` now exits non-zero on the Next.js 16.4.2 security advisory (it prints an upgrade reminder and fails), so FE and admin moved to `next` 16.4.6. `next` is pinned exactly in both apps; this stays inside the same minor.
+
 ### Production hardening (Oracle Cloud VPS)
 
 CI scanning (Trivy) covers **code dependencies pre-merge**; the running VPS needs its own layer. Threat → remediation mapping for this project's production box:

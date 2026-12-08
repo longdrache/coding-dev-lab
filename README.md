@@ -667,6 +667,14 @@ Two new advisories landed in the scheduled Trivy scan. Both live in tooling path
 
 Separately, `next build` now exits non-zero on the Next.js 16.4.2 security advisory (it prints an upgrade reminder and fails), so FE and admin moved to `next` 16.4.6. `next` is pinned exactly in both apps; this stays inside the same minor.
 
+### Dependency CVE fixed (2026-12-08)
+
+The scheduled Trivy run flagged the DOMPurify pin itself: the version added in PR #33 became vulnerable.
+
+| CVE | Severity | Package (via) | Fix | How fixed |
+|---|---|---|---|---|
+| CVE-2026-144292 — DOMPurify XSS sanitizer bypass | HIGH | `dompurify` 3.4.17 (via `monaco-editor`) | 3.5.0 | `pnpm.overrides` in `FE/pnpm-workspace.yaml` → 3.5.1 |
+
 ### Production hardening (Oracle Cloud VPS)
 
 CI scanning (Trivy) covers **code dependencies pre-merge**; the running VPS needs its own layer. Threat → remediation mapping for this project's production box:

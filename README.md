@@ -675,6 +675,15 @@ The scheduled Trivy run flagged the DOMPurify pin itself: the version added in P
 |---|---|---|---|---|
 | CVE-2026-144292 — DOMPurify XSS sanitizer bypass | HIGH | `dompurify` 3.4.17 (via `monaco-editor`) | 3.5.0 | `pnpm.overrides` in `FE/pnpm-workspace.yaml` → 3.5.1 |
 
+### Dependency CVEs fixed (2026-12-25)
+
+Two new HIGH advisories landed in the backend lockfile. One has an upstream fix, the other still needs the override:
+
+| CVE | Severity | Package (via) | Fix | How fixed |
+|---|---|---|---|---|
+| CVE-2026-144776 — es-toolkit code injection via crafted string template input | HIGH | `es-toolkit` 1.52.0 (via `@nestjs/config`, `@nestjs/swagger`) | 1.53.1 | bumped `@nestjs/config` 12.0.1 → 12.1.2 and `@nestjs/swagger` 12.0.2 → 12.2.0 (inside existing `^` ranges); both pin `es-toolkit` 1.53.2 |
+| CVE-2026-139877 — mysql2 SQL injection under `NO_BACKSLASH_ESCAPES` | HIGH | `mysql2` 3.24.6 (via `prisma` CLI) | 3.25.0 | updated existing `pnpm.overrides` in `be/pnpm-workspace.yaml` (`mysql2@<3.25.0` → 3.27.0); Prisma 7.10.1 still pins 3.24.4, no upstream path |
+
 ### Production hardening (Oracle Cloud VPS)
 
 CI scanning (Trivy) covers **code dependencies pre-merge**; the running VPS needs its own layer. Threat → remediation mapping for this project's production box:

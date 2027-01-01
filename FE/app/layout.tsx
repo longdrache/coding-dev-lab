@@ -30,6 +30,9 @@ export const metadata: Metadata = {
   description:
     "Hệ thống chấm mã nguồn độc lập, tuyển chọn bài toán DSA cốt lõi, chấm batch 10, streak & heatmap, lưu Neon.",
   metadataBase: new URL(getSiteUrl()),
+  verification: {
+    google: "2TEgXkVQH8w_yulnBVy2s_bV7_FjBYL9cfsyW8B5b7U",
+  },
   icons: { icon: "/favicon.ico" },
   openGraph: {
     title: "GoCode — Luyện thuật toán tối giản",
